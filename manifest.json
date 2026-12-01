@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Bluesky Image Downloader",
+  "description": "Blueskyの投稿に添付された複数画像を、画像下のボタンからワンクリックでまとめてダウンロードします。",
+  "version": "1.0.0",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Bluesky Image Downloader",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_popup": "popup/popup.html"
+  },
+  "permissions": [
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://cdn.bsky.app/*",
+    "https://bsky.social/*",
+    "https://*.host.bsky.network/*",
+    "https://public.api.bsky.app/*",
+    "https://plc.directory/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://bsky.app/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

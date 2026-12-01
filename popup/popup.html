@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>Bluesky Image Downloader</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <img class="logo" src="../icons/icon-48.png" alt="" width="28" height="28" />
+    <div>
+      <h1 class="title">Bluesky Image Downloader</h1>
+      <p class="subtitle">複数画像を一括ダウンロード</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="field">
+      <label class="label" for="minImages">ボタンを表示する投稿</label>
+      <select class="select" id="minImages">
+        <option value="2">複数画像の投稿のみ（2枚以上）</option>
+        <option value="1">すべての画像投稿（1枚以上）</option>
+      </select>
+    </section>
+
+    <section class="field">
+      <label class="label" for="qualityMode">保存する画質</label>
+      <select class="select" id="qualityMode">
+        <option value="original">オリジナル原寸（PDS優先）</option>
+        <option value="cdn_jpeg">CDN 高画質（JPEG）</option>
+        <option value="cdn_auto">CDN 標準（WebP等）</option>
+      </select>
+    </section>
+
+    <section class="field">
+      <label class="label" for="filenameTemplate">保存先とファイル名</label>
+      <select class="select" id="filenameTemplate">
+        <option value="bsky/{handle}_{rkey}_{index}">bsky/ユーザー名_投稿ID_連番</option>
+        <option value="bsky/{handle}/{rkey}_{index}">bsky/ユーザー名/投稿ID_連番</option>
+        <option value="{handle}_{rkey}_{index}">ダウンロード直下（ユーザー名_投稿ID_連番）</option>
+      </select>
+    </section>
+
+    <section class="stats">
+      <div class="stat-item">
+        <span class="stat-label">保存画像数</span>
+        <span class="stat-value" id="totalDownloaded">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">保存投稿数</span>
+        <span class="stat-value" id="totalPosts">0</span>
+      </div>
+    </section>
+
+    <p class="status" id="statusMessage" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
